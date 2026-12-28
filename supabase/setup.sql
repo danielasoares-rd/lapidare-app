@@ -1174,30 +1174,52 @@ create policy pacientes_update_self on public.pacientes for update
 
 
 -- 10.5-b Bucket de documentos (PDFs do Plano/Substituições/Compras) — v1.10.0
+-- Privado desde a v1.16.0: o app abre os PDFs por link temporário.
+-- Caminho: {nutriId}/{pacienteId}/{tipo}/{arquivo}
 insert into storage.buckets (id, name, public)
-values ('documentos', 'documentos', true)
-on conflict (id) do nothing;
+values ('documentos', 'documentos', false)
+on conflict (id) do update set public = false;
 
+-- Lê: a nutri dona e a própria paciente.
 drop policy if exists documentos_select on storage.objects;
 create policy documentos_select on storage.objects
-  for select using (bucket_id = 'documentos');
+  for select using (
+    bucket_id = 'documentos'
+    and (
+      split_part(name, '/', 1) = auth.uid()::text
+      or split_part(name, '/', 2) = auth.uid()::text
+    )
+  );
 
+-- Envia, troca e apaga: só a nutri, na pasta das próprias pacientes.
 drop policy if exists documentos_insert on storage.objects;
 create policy documentos_insert on storage.objects
   for insert with check (
-    bucket_id = 'documentos' and auth.uid() is not null
+    bucket_id = 'documentos'
+    and split_part(name, '/', 1) = auth.uid()::text
+    and split_part(name, '/', 2) in (
+      select id::text from public.pacientes where nutri_id = auth.uid()
+    )
   );
 
 drop policy if exists documentos_update on storage.objects;
 create policy documentos_update on storage.objects
   for update using (
-    bucket_id = 'documentos' and auth.uid() is not null
+    bucket_id = 'documentos' and split_part(name, '/', 1) = auth.uid()::text
+  ) with check (
+    bucket_id = 'documentos'
+    and split_part(name, '/', 1) = auth.uid()::text
+    and split_part(name, '/', 2) in (
+      select id::text from public.pacientes where nutri_id = auth.uid()
+    )
   );
 
 drop policy if exists documentos_delete on storage.objects;
 create policy documentos_delete on storage.objects
   for delete using (
-    bucket_id = 'documentos' and auth.uid() is not null
+    bucket_id = 'documentos'
+    and split_part(name, '/', 1) = auth.uid()::text
+    and exists (select 1 from public.nutris where id = auth.uid())
   );
 
 

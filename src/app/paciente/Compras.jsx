@@ -1,3 +1,4 @@
+import LinkDocumento from '../../components/LinkDocumento';
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useSession } from '../../lib/session.jsx';
@@ -107,7 +108,7 @@ export default function Compras() {
         <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 18, lineHeight: 1.5 }}>
           Sua nutricionista enviou a lista em PDF. Toque pra baixar.
         </div>
-        <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
+        <LinkDocumento valor={pdfUrl}
            style={{
              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
              padding: '12px 24px', borderRadius: 10,
@@ -117,7 +118,7 @@ export default function Compras() {
            }}>
           <i className="ti ti-file-download" style={{ fontSize: 18 }} aria-hidden="true"></i>
           Baixar PDF da lista
-        </a>
+        </LinkDocumento>
       </div>
     );
   }
@@ -131,7 +132,7 @@ export default function Compras() {
     <>
       {pdfUrl && (
         <div style={{ padding: '0 16px 12px' }}>
-          <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
+          <LinkDocumento valor={pdfUrl}
              style={{
                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                width: '100%', padding: '10px 14px', borderRadius: 10,
@@ -141,7 +142,7 @@ export default function Compras() {
              }}>
             <i className="ti ti-file-download" style={{ fontSize: 16 }} aria-hidden="true"></i>
             Baixar PDF da lista de compras
-          </a>
+          </LinkDocumento>
         </div>
       )}
       <div className="card" style={{ padding: '14px 16px' }}>

@@ -1,3 +1,4 @@
+import LinkDocumento from '../../components/LinkDocumento';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase.js';
@@ -684,11 +685,11 @@ function RegistrarAvaliacao({ pacienteId, nutriId }) {
                   <td>{a.mm_kg ? `${a.mm_kg} kg` : '—'}</td>
                   <td>
                     {a.pdf_url ? (
-                      <a href={a.pdf_url} target="_blank" rel="noopener noreferrer"
+                      <LinkDocumento valor={a.pdf_url}
                          title="Abrir PDF"
                          style={{ color: 'var(--gold-deep)', display: 'inline-flex', alignItems: 'center' }}>
                         <i className="ti ti-file-download" style={{ fontSize: 16 }} aria-hidden="true"></i>
-                      </a>
+                      </LinkDocumento>
                     ) : <span style={{ color: 'var(--text3)' }}>—</span>}
                   </td>
                   <td style={{ textAlign: 'right' }}>
@@ -1380,10 +1381,10 @@ function UploadPdfField({ pdfFile, setPdfFile, pdfUrlAtual, tipo }) {
           </button>
         )}
         {!pdfFile && pdfUrlAtual && (
-          <a href={pdfUrlAtual} target="_blank" rel="noopener noreferrer"
+          <LinkDocumento valor={pdfUrlAtual}
              className="btn-outline" style={{ fontSize: 11, padding: '4px 8px' }}>
             <i className="ti ti-file-download" aria-hidden="true"></i> Ver PDF atual
-          </a>
+          </LinkDocumento>
         )}
       </div>
       <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
@@ -1394,7 +1395,8 @@ function UploadPdfField({ pdfFile, setPdfFile, pdfUrlAtual, tipo }) {
 }
 
 /**
- * Faz upload de um File pro bucket 'documentos' e retorna a URL pública.
+ * Faz upload de um File pro bucket 'documentos' (privado) e retorna o caminho.
+ * Para abrir, use <LinkDocumento>.
  * Path: {nutriId}/{pacienteId}/{tipo}/{timestamp}-{filename}
  * Volta null se file estiver vazio. Lança erro se upload falhar.
  */
@@ -1409,8 +1411,7 @@ async function uploadDocumento(file, { nutriId, pacienteId, tipo }) {
     contentType: file.type || 'application/pdf',
   });
   if (error) throw new Error('Falha no upload do PDF: ' + error.message);
-  const { data } = supabase.storage.from('documentos').getPublicUrl(path);
-  return data.publicUrl;
+  return path;
 }
 
 function FeedbackInline({ f }) {

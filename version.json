@@ -1,5 +1,5 @@
 {
-  "version": "1.15.2",
-  "released_at": "2026-06-30",
-  "notes": "Fix crítico: templates de pré-consulta estavam sendo ESCONDIDOS da tela Questionários. Query tinha filtro residual `.or(tipo.eq.recorrente,tipo.is.null)` da época em que Check-ins e Pré-consulta eram telas separadas."
+  "version": "1.16.0",
+  "released_at": "2026-12-28",
+  "notes": "Privacidade: os PDFs das pacientes (plano, substituições, compras e avaliação) agora ficam em pasta privada e abrem por link temporário, só para a nutri e a própria paciente. Depois do Sync fork, rode o setup.sql de novo. Também dá para publicar na Vercel."
 }

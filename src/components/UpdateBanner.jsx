@@ -161,7 +161,7 @@ export default function UpdateBanner() {
                 Clica no botão <strong>Sync fork</strong> (no topo) → <strong>Update branch</strong>
               </li>
               <li style={{ marginBottom: 10 }}>
-                Aguarde ~3 min — o Netlify vai redeployar automaticamente
+                Aguarde ~3 min — o Netlify (ou a Vercel) publica a atualização automaticamente
               </li>
               <li style={{ marginBottom: 10 }}>
                 <strong>Importante:</strong> abra o Supabase e rode o <code>setup.sql</code> atualizado de novo

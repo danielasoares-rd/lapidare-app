@@ -1,3 +1,4 @@
+import LinkDocumento from '../../components/LinkDocumento';
 import { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useSession } from '../../lib/session.jsx';
@@ -96,7 +97,7 @@ export default function Plano() {
         <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 18, lineHeight: 1.5 }}>
           Sua nutricionista enviou o plano em PDF. Toque pra baixar e visualizar.
         </div>
-        <a href={pdfPlano} target="_blank" rel="noopener noreferrer"
+        <LinkDocumento valor={pdfPlano}
            style={{
              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
              padding: '12px 24px', borderRadius: 10,
@@ -106,10 +107,10 @@ export default function Plano() {
            }}>
           <i className="ti ti-file-download" style={{ fontSize: 18 }} aria-hidden="true"></i>
           Baixar PDF do plano
-        </a>
+        </LinkDocumento>
         {pdfSubs && (
           <div style={{ marginTop: 12 }}>
-            <a href={pdfSubs} target="_blank" rel="noopener noreferrer"
+            <LinkDocumento valor={pdfSubs}
                style={{
                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                  padding: '8px 18px', borderRadius: 10,
@@ -119,7 +120,7 @@ export default function Plano() {
                }}>
               <i className="ti ti-file-download" style={{ fontSize: 14 }} aria-hidden="true"></i>
               Baixar PDF das substituições
-            </a>
+            </LinkDocumento>
           </div>
         )}
         {validade && (
@@ -140,7 +141,7 @@ export default function Plano() {
       {(pdfPlano || pdfSubs) && (
         <div style={{ display: 'flex', gap: 8, padding: '0 16px 12px', flexWrap: 'wrap' }}>
           {pdfPlano && (
-            <a href={pdfPlano} target="_blank" rel="noopener noreferrer"
+            <LinkDocumento valor={pdfPlano}
                className="pdf-download-btn"
                style={{
                  flex: 1, minWidth: 140,
@@ -152,10 +153,10 @@ export default function Plano() {
                }}>
               <i className="ti ti-file-download" style={{ fontSize: 16 }} aria-hidden="true"></i>
               Baixar PDF do plano
-            </a>
+            </LinkDocumento>
           )}
           {pdfSubs && (
-            <a href={pdfSubs} target="_blank" rel="noopener noreferrer"
+            <LinkDocumento valor={pdfSubs}
                className="pdf-download-btn"
                style={{
                  flex: 1, minWidth: 140,
@@ -167,7 +168,7 @@ export default function Plano() {
                }}>
               <i className="ti ti-file-download" style={{ fontSize: 16 }} aria-hidden="true"></i>
               Baixar PDF das substituições
-            </a>
+            </LinkDocumento>
           )}
         </div>
       )}

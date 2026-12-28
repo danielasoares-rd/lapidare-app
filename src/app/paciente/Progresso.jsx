@@ -1,3 +1,4 @@
+import LinkDocumento from '../../components/LinkDocumento';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useSession } from '../../lib/session.jsx';
@@ -216,7 +217,7 @@ export default function Progresso() {
               </div>
             )}
             {r.pdf_url && (
-              <a href={r.pdf_url} target="_blank" rel="noopener noreferrer"
+              <LinkDocumento valor={r.pdf_url}
                  style={{
                    display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 6,
                    fontSize: 11, color: 'var(--gold-deep)', textDecoration: 'none',
@@ -225,7 +226,7 @@ export default function Progresso() {
                  }}>
                 <i className="ti ti-file-download" style={{ fontSize: 13 }} aria-hidden="true"></i>
                 Baixar PDF da avaliação
-              </a>
+              </LinkDocumento>
             )}
           </div>
         ))}
